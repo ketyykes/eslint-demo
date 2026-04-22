@@ -1,0 +1,17 @@
+{
+  // 檔案巢狀顯示：讓 package.json 下面自動收合相關設定檔，側邊欄更乾淨
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "tsconfig.json": "tsconfig.*.json, env.d.ts",
+    "vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*",
+    "package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .prettier*, prettier*, .editorconfig"
+  },
+
+  // 【重點】存檔時自動套用所有 Code Action，包含 ESLint 的 --fix。
+  // "explicit" 代表「只有使用者按存檔時才觸發」（不會在自動儲存時偷偷跑）。
+  // 若想僅對 ESLint 修復，可改寫為：
+  //   "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" }
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit"
+  }
+}
